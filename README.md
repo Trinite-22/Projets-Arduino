@@ -25,6 +25,8 @@ Avant de brancher votre carte en USB, réalisez le câblage suivant sur votre br
 [Arduino GND (Masse)]   --------------------------> [Cathode (-) de la LED (Patte courte)]
 
 ```
+<img width="308" height="223" alt="Capture d&#39;écran 2026-07-05 105935" src="https://github.com/user-attachments/assets/cd8905fd-b5e7-4eb3-809f-3edbbcf0b552" />
+
 
 > **Attention :** Une LED possède un sens de branchement (polarité). La patte la plus longue (Anode) doit être reliée à la broche 8 via la résistance, et la patte la plus courte (Cathode), qui correspond souvent à un côté plat sur le boîtier plastique de la LED, doit être reliée à la masse (`GND`).
 
@@ -72,26 +74,19 @@ Cette fonction correspond au **moteur principal** du programme.
 
 ```cpp
 // =====================================================================
-// PROGRAMME DE TEST : BLINK SUR LE PIN DIGITAL 8
+// Arduino_Led: Faire clignotter une led
 // =====================================================================
 
 // 1. DÉCLARATION DES VARIABLES
-// Au lieu de LED_BUILTIN, on indique directement le numéro 
-// de la broche digitale sur laquelle est branchée notre LED externe.
+// on indique le numéro de la broche digitale sur laquelle est branchée notre LED externe.
 const int brocheLed = 8; 
-
-// On garde un temps d'attente de 500 ms (0.5 seconde) pour un clignotement
-// un peu plus dynamique cette fois-ci !
-const int tempsAttente = 500;
-
 
 // ---------------------------------------------------------------------
 // 2. FONCTION SETUP() : INITIALISATION
 // ---------------------------------------------------------------------
 void setup() {
   // On configure la broche digitale 8 en mode SORTIE (OUTPUT).
-  // C'est indispensable pour que l'Arduino sache qu'il doit envoyer
-  // de l'électricité sur cette broche spécifique.
+  // C'est indispensable pour que l'Arduino sache qu'il doit envoyer de l'électricité sur cette broche spécifique.
   pinMode(brocheLed, OUTPUT);
 }
 
@@ -103,14 +98,14 @@ void loop() {
   // Allume la LED en envoyant du 5V sur le pin 8
   digitalWrite(brocheLed, HIGH);
   
-  // Pause de 500 millisecondes (0.5 s)
-  delay(tempsAttente);
+  // Pause de 1000 millisecondes (1s)
+  delay(1000);
   
   // Éteint la LED en remettant le pin 8 à 0V
   digitalWrite(brocheLed, LOW);
   
-  // Pause de 500 millisecondes (0.5 s) avant de relancer la boucle
-  delay(tempsAttente);
+  // Pause de 1000 millisecondes (1s) avant de relancer la boucle
+  delay(1000);
 }
 
 ```
@@ -123,14 +118,12 @@ void loop() {
 
 ```cpp
 const int brocheLed = 8; 
-const int tempsAttente = 500;
 
 ```
 
 * **`int` (Integer) :** Indique que la variable va stocker un nombre entier (sans virgule).
 * **`const` (Constant) :** Est un mot-clé de bonne pratique qui interdit au programme de modifier cette valeur plus tard. Cela sécurise le code et économise la mémoire vive (RAM) de l'Arduino.
-* **Signification :** On attribue le nom lisible `brocheLed` au chiffre `8` (le numéro du pin) et `tempsAttente` au chiffre `500`. Au lieu de taper des chiffres bruts dans le code, on utilise des mots explicites.
-
+* **Signification :** On nomme `brocheLed` au la variable qui indique à l'Arduino la broche (digital dans notre cas) sur laquelle sera branchée l'Annode de notre Led. Ici le pin digital `8`
 ---
 
 ### La configuration matérielle
@@ -140,7 +133,7 @@ pinMode(brocheLed, OUTPUT);
 
 ```
 
-* **`pinMode(broche, mode)` :** Fonction fondamentale qui configure le comportement électrique d'une broche digitale de l'Arduino.
+* **`pinMode(brocheNumber, mode)` :** Fonction fondamentale qui configure le comportement électrique d'une broche digitale de l'Arduino.
 * **`OUTPUT` (Sortie) :** On indique au processeur que la broche 8 devra *fournir* du courant électrique pour piloter un composant externe (la LED). *(Si nous avions branché un bouton, nous aurions utilisé `INPUT` pour recevoir du courant).*
 
 ---
@@ -152,20 +145,20 @@ digitalWrite(brocheLed, HIGH);
 
 ```
 
-* **`digitalWrite(broche, état)` :** Cette instruction commande directement le niveau de tension d'une broche digitale préalablement configurée en `OUTPUT`.
-* **`HIGH` (Haut) :** Demande au microcontrôleur d'envoyer une tension de **5 Volts** (ou 3.3V selon le modèle d'Arduino) sur la broche 8. Le courant circule dans la résistance puis dans la LED : **la LED s'allume**.
+* **`digitalWrite(brocheNumber, état)` :** Cette instruction commande directement le niveau de tension d'une broche digitale préalablement configurée en `OUTPUT`.
+* **`HIGH` (Haut) :** Demande au microcontrôleur d'envoyer une tension de **5 Volts** (ou 3.3V selon le composants à utiliser) sur la broche 8. Le courant circule dans la résistance puis dans la LED : **la LED s'allume**.
 
 ---
 
 ### La gestion du temps
 
 ```cpp
-delay(tempsAttente);
+delay(1000);
 
 ```
 
 * **`delay(durée_en_millisecondes)` :** Met le processeur en pause pendant la durée indiquée en argument.
-* **Pourquoi 500 ?** 1 seconde équivaut à 1000 millisecondes. En indiquant `500` (via notre variable `tempsAttente`), l'Arduino fige l'état actuel (la LED reste allumée) pendant exactement une demi-seconde.
+* **Pourquoi 1000 ?** 1 seconde équivaut à 1000 millisecondes, l'Arduino fige l'état actuel (la LED reste allumée) pendant exactement une seconde.
 
 ---
 
@@ -183,19 +176,11 @@ digitalWrite(brocheLed, LOW);
 ### Le bouclage du cycle
 
 ```cpp
-delay(tempsAttente);
+delay(1000);
 
 ```
 
-* Une nouvelle pause de 500 millisecondes permet de laisser la LED éteinte de manière visible par l'œil humain.
+* Une nouvelle pause de 1000 millisecondes permet de laisser la LED éteinte de manière visible par l'œil humain.
 * Arrivé au crochet de fin `}` de la fonction `loop()`, le processeur remonte instantanément à la première ligne du `loop()` (`digitalWrite(brocheLed, HIGH);`) et recommence le cycle à l'infini.
 
 ---
-
-## Licence
-
-Ce projet est distribué sous licence MIT. Libre à vous de l'utiliser, de le modifier et de le distribuer à des fins éducatives ou personnelles.
-
-```
-
-```
