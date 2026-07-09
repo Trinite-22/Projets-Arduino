@@ -16,15 +16,14 @@ Pour réaliser ce montage, vous aurez besoin des composants suivants :
 
 ---
 
-## Schéma de Branchement Textuel
+## Schéma de Branchement
 
 Avant de brancher votre carte en USB, réalisez le câblage suivant sur votre breadboard :
 
-```text
-[Arduino Pin Digital 8] ---> [Résistance 220Ω] ---> [Anode (+) de la LED (Patte longue)]
-[Arduino GND (Masse)]   --------------------------> [Cathode (-) de la LED (Patte courte)]
-
-```
+| Broche Arduino | Composant Intermédiaire | Connexion LED |
+| :--- | :--- | :--- |
+| **Pin Digital 8** | Résistance 220Ω | Anode (+) *(Patte longue)* |
+| **GND (Masse)** | *Connexion directe* | Cathode (-) *(Patte courte)* |
 <img width="308" height="223" alt="Capture d&#39;écran 2026-07-05 105935" src="https://github.com/user-attachments/assets/cd8905fd-b5e7-4eb3-809f-3edbbcf0b552" />
 
 
@@ -70,7 +69,7 @@ Cette fonction correspond au **moteur principal** du programme.
 
 ---
 
-## Code Source
+## Code Complet
 
 ```cpp
 // =====================================================================
@@ -78,7 +77,7 @@ Cette fonction correspond au **moteur principal** du programme.
 // =====================================================================
 
 // 1. DÉCLARATION DES VARIABLES
-// on indique le numéro de la broche digitale sur laquelle est branchée notre LED externe.
+// on indique le numéro de la broche digitale sur laquelle est branchée l'Annode de notre LED.
 const int brocheLed = 8; 
 
 // ---------------------------------------------------------------------
