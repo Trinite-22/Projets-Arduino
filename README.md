@@ -62,3 +62,38 @@ void loop() { // Fonction principale, elle se répète en boucle à l'infini tan
 }
 
 ```
+##  Comment fonctionne le code ?
+
+Le programme est structuré en trois grandes parties, ce qui est le fonctionnement standard de tout code Arduino :
+
+### 1. La déclaration des broches (Variables)
+Au tout début du code, nous nommons une variable qui indiquera à l'Arduino la posions des Leds Verte, Jaune, et Rouge sur la carte. 
+* Exemple : `const int pinRouge = 13;`
+Le mot clé `const` indique que cette valeur est fixe et ne changera jamais. Le mot clé  `int` indique que la variable ou est stocker le la position des leds est un entier.  On indique à l'Arduino que maintenat le mot "pinRouge" correspond à la broche numéro 13. Cela évite d'utiliser des numéros partout et rend le code beaucoup plus facile à lire.
+
+### 2. La fonction `setup()` (L'initialisation)
+Cette fonction est exécutée **une seule fois** au démarrage de la carte Arduino ou après avoir appuyé sur le bouton "Reset".
+
+```cpp 
+pinMode(pinRouge, OUTPUT);`
+```
+Cette commande configure la broche pour qu'elle agisse comme une **sortie** électrique (`OUTPUT`). C'est indispensable pour dire à l'Arduino qu'il doit envoyer du courant vers les LEDs (et non lire un capteur, qui serait une entrée donc `INPUT`).
+
+### 3. La fonction `loop()` (La boucle infinie)
+C'est le cœur du programme. Une fois que le `setup()` est terminé, l'Arduino lit les instructions de la fonction `loop()` de haut en bas, puis recommence indéfiniment. 
+Nous y utilisons deux instructions clés :
+```cpp
+digitalWrite(broche, ETAT);
+//Exemple
+ digitalWrite(pinVert, HIGH);// Permet de contrôler le courant. L'état `HIGH` allume la LED (envoie 5V), tandis que l'état `LOW` l'éteint (0V).
+ ```
+```cpp
+ delay(temps_en_ms);//Met l'Arduino en pause pendant une durée définie en millisecondes (rappel : 1000 ms = 1 seconde).
+
+```
+* 
+**Le déroulement logique d'un cycle :**
+1. **Feu Vert :** On allume la LED verte (`HIGH`), on force l'extinction des autres (`LOW`), et on maintient cet état pendant 5 secondes avec `delay(5000)`.
+2. **Feu Orange :** On éteint la LED verte, on allume l'orange, et on attend 2 secondes.
+3. **Feu Rouge :** On éteint la LED orange, on allume la rouge, et on attend 5 secondes.
+... Une fois arrivé en bas, le programme remonte au début de la boucle et le feu repasse au vert !
