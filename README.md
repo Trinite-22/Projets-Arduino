@@ -21,6 +21,11 @@ Voici la configuration des branchements à réaliser entre les composants et la 
 | **LED Verte** | Pin 11 |
 | **GND** | GND (Terre) |
 
+<img width="476" height="423" alt="Capture d&#39;écran 2026-07-10 090931" src="https://github.com/user-attachments/assets/5b1b297c-06f6-4e88-a96d-89cb2ba4f316" />
+
+### Shémat realisé à l'aide de Cirkit Designer: [Cirkit Designer](https://app.cirkitdesigner.com)
+
+
 ## Le Code (Sketch)
 
 Voici le programme principal à téléverser sur votre carte. 
