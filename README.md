@@ -26,6 +26,8 @@ Avant de brancher votre carte en USB, réalisez le câblage suivant sur votre br
 | **GND (Masse)** | *Connexion directe* | Cathode (-) *(Patte courte)* |
 <img width="308" height="223" alt="Capture d&#39;écran 2026-07-05 105935" src="https://github.com/user-attachments/assets/cd8905fd-b5e7-4eb3-809f-3edbbcf0b552" />
 
+### Shémat realisé à l'aide de Cirkit Designer: [Cirkit Designer](https://app.cirkitdesigner.com)
+
 
 > **Attention :** Une LED possède un sens de branchement (polarité). La patte la plus longue (Anode) doit être reliée à la broche 8 via la résistance, et la patte la plus courte (Cathode), qui correspond souvent à un côté plat sur le boîtier plastique de la LED, doit être reliée à la masse (`GND`).
 
