@@ -50,7 +50,7 @@ Cette fonction correspond à l'**initialisation** du système.
 
 Cette fonction correspond au **moteur principal** du programme.
 
-* **Comportement :** Une fois que la fonction `setup()` a terminé son travail, le microcontrôleur entre dans la fonction `loop()` et exécute les instructions de bas en haut en **boucle infinie**, indéfiniment, tant que l'Arduino est alimenté en électricité.
+* **Comportement :** Une fois que la fonction `setup()` a terminé son travail, le microcontrôleur entre dans la fonction `loop()` et exécute les instructions en **boucle infinie**, indéfiniment, tant que l'Arduino est alimenté en électricité.
 * **Rôle :** C'est ici que s'écrit la logique active du projet : lire l'état des capteurs, prendre des décisions algorithmiques et envoyer des actions aux actionneurs (comme nos LEDs).
 
 ---
@@ -59,8 +59,8 @@ Cette fonction correspond au **moteur principal** du programme.
 
 ```cpp
 // Définition des broches (pins) de la carte Arduino associées à chaque couleur
-const int pinRouge = 9;   // Crée une constante entière nommée 'pinRouge' et lui assigne la valeur 13 (la broche 13)
-const int pinOrange = 10;  // Crée une constante entière nommée 'pinOrange' et lui assigne la valeur 12 (la broche 12)
+const int pinRouge = 9;   // Crée une constante entière nommée 'pinRouge' et lui assigne la valeur 9 (la broche 9)
+const int pinOrange = 10;  // Crée une constante entière nommée 'pinOrange' et lui assigne la valeur 10 (la broche 10)
 const int pinVert = 11;    // Crée une constante entière nommée 'pinVert' et lui assigne la valeur 11 (la broche 11)
 
 void setup() { // Fonction d'initialisation, elle est exécutée une seule fois au démarrage de l'Arduino
@@ -110,7 +110,7 @@ const int pinVert = 11;
 
 * **`int` (Integer) :** Indique que la variable va stocker un nombre entier (sans virgule).
 * **`const` (Constant) :** Mot-clé interdisant au programme de modifier ces valeurs plus tard. Cela sécurise le code (impossible de changer de broche par accident) et économise la mémoire de l'Arduino.
-* **Signification :** On associe des noms clairs (`pinRouge`, `pinOrange`, `pinVert`) aux numéros des broches digitales physiques (13, 12, 11) pour rendre le code lisible.
+* **Signification :** On associe des noms clairs (`pinRouge`, `pinOrange`, `pinVert`) aux numéros des broches digitales physiques (9, 10, 11) pour rendre le code lisible.
 
 ---
 
