@@ -22,14 +22,14 @@ Avant de brancher votre carte en USB, réalisez le câblage suivant sur votre br
 
 | Broche Arduino | Composant Intermédiaire | Connexion LED |
 | :--- | :--- | :--- |
-| **Pin Digital 8** | Résistance 220Ω | Anode (+) *(Patte longue)* |
-| **GND (Masse)** | *Connexion directe* | Cathode (-) *(Patte courte)* |
+| **Pin Digital 8** | *Connexion directe* | Anode (+) *(Patte longue)* |
+| **GND (Masse)** | Résistance 220Ω | Cathode (-) *(Patte courte)* |
 <img width="308" height="223" alt="Capture d&#39;écran 2026-07-05 105935" src="images/schema-led.png" />
 
 ### Shémat realisé à l'aide de Cirkit Designer: [Cirkit Designer](https://app.cirkitdesigner.com)
 
 
-> **Attention :** Une LED possède un sens de branchement (polarité). La patte la plus longue (Anode) doit être reliée à la broche 8 via la résistance, et la patte la plus courte (Cathode), qui correspond souvent à un côté plat sur le boîtier plastique de la LED, doit être reliée à la masse (`GND`).
+> **Attention :** Une LED possède un sens de branchement (polarité). La patte la plus longue (Anode) doit être reliée directement à la broche 8, et la patte la plus courte (Cathode), qui correspond souvent à un côté plat sur le boîtier plastique de la LED, doit être reliée à la masse (`GND`) via la résistance.
 
 ---
 
@@ -147,7 +147,7 @@ digitalWrite(brocheLed, HIGH);
 ```
 
 * **`digitalWrite(brocheNumber, état)` :** Cette instruction commande directement le niveau de tension d'une broche digitale préalablement configurée en `OUTPUT`.
-* **`HIGH` (Haut) :** Demande au microcontrôleur d'envoyer une tension de **5 Volts** (ou 3.3V selon le composants à utiliser) sur la broche 8. Le courant circule dans la résistance puis dans la LED : **la LED s'allume**.
+* **`HIGH` (Haut) :** Demande au microcontrôleur d'envoyer une tension de **5 Volts** (ou 3.3V selon le composants à utiliser) sur la broche 8. Le courant circule dans la LED puis dans la résistance : **la LED s'allume**.
 
 ---
 
