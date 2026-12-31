@@ -8,7 +8,7 @@ L’Arduino Uno est une carte électronique beaucoup utilisée aussi bien par de
 
 La carte Arduino Uno est représentée sur la figure ci-dessous :
 
-<img width="280" height="280" alt="4" src="https://github.com/user-attachments/assets/ac55bbeb-3d12-4b93-b1ef-2ecf02cb2f61" />
+<img width="280" height="280" alt="4" src="images/arduino-uno.png" />
 
 ## Les différentes parties d’un Arduino Uno
 

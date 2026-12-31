@@ -30,7 +30,7 @@ Avant de brancher votre carte en USB, réalisez le câblage suivant sur votre br
 | **Pin Digital 11** |LED Verte |
 | **GND (Masse)** | **GND(-)** |
 
-<img width="476" height="423" alt="Capture d&#39;écran 2026-07-10 090931" src="https://github.com/user-attachments/assets/e5777f81-ae24-4902-accb-8a5e5b313e5c" />
+<img width="476" height="423" alt="Capture d&#39;écran 2026-07-10 090931" src="images/schema-feu-tricolore.png" />
 
 
 ### Shémat realisé à l'aide de Cirkit Designer: [Cirkit Designer](https://app.cirkitdesigner.com)

@@ -24,7 +24,7 @@ Avant de brancher votre carte en USB, réalisez le câblage suivant sur votre br
 | :--- | :--- | :--- |
 | **Pin Digital 8** | Résistance 220Ω | Anode (+) *(Patte longue)* |
 | **GND (Masse)** | *Connexion directe* | Cathode (-) *(Patte courte)* |
-<img width="308" height="223" alt="Capture d&#39;écran 2026-07-05 105935" src="https://github.com/user-attachments/assets/cd8905fd-b5e7-4eb3-809f-3edbbcf0b552" />
+<img width="308" height="223" alt="Capture d&#39;écran 2026-07-05 105935" src="images/schema-led.png" />
 
 ### Shémat realisé à l'aide de Cirkit Designer: [Cirkit Designer](https://app.cirkitdesigner.com)
 
