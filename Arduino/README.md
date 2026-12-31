@@ -13,7 +13,7 @@ La carte Arduino Uno est représentée sur la figure ci-dessous :
 ## Les différentes parties d’un Arduino Uno
 
 ### 1. Le microcontrôleur 
-C’est le cerveau de notre carte. Il reçoit le programme que nous allons créer et le stock dans sa mémoire. C’est lui qui fait faire à l’Arduino Uno les différentes instructions écrites dans le code. Le plus souvent les microcontrôleurs retrouvés sur l’Arduino sont soit des Atmega 128p ou des SMD (Surface Mounted Device, soit composants montés en surface).
+C’est le cerveau de notre carte. Il reçoit le programme que nous allons créer et le stock dans sa mémoire. C’est lui qui fait faire à l’Arduino Uno les différentes instructions écrites dans le code. Le plus souvent les microcontrôleurs retrouvés sur l’Arduino sont soit des ATmega328P ou des SMD (Surface Mounted Device, soit composants montés en surface).
 
 ### 2. Les broches Numériques 
 L’Arduino UNO dispose de 14 broches numériques étiquetées de 0 à 13. Elles sont appelées broches numériques car elles ne peuvent lire et envoyer que 2 types de valeurs : 0v ou 5v.
