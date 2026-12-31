@@ -102,8 +102,8 @@ void loop() { // Fonction principale, elle se répète en boucle à l'infini tan
 ### Les déclarations de variables
 
 ```cpp
-const int pinRouge = 13;
-const int pinOrange = 12;
+const int pinRouge = 9;
+const int pinOrange = 10;
 const int pinVert = 11;
 
 ```
@@ -124,7 +124,7 @@ const int pinVert = 11;
 ```
 
 * **`pinMode(broche, mode)` :** Fonction configurant le comportement électrique d'une broche digitale.
-* **`OUTPUT` (Sortie) :** On indique au processeur que les broches 13, 12 et 11 devront *fournir* du courant électrique pour piloter nos trois LEDs.
+* **`OUTPUT` (Sortie) :** On indique au processeur que les broches 9, 10 et 11 devront *fournir* du courant électrique pour piloter nos trois LEDs.
 
 ---
 
